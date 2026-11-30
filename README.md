@@ -1,3 +1,27 @@
+> **About this fork**
+>
+> This is a fork of [yastrebksv/TennisProject](https://github.com/yastrebksv/TennisProject),
+> which provides the TrackNet ball detector, court keypoint detection and the
+> CatBoost bounce detector. I used it as the base for my URECA project at NTU
+> (Sep 2024 – Jul 2025, supervised by J. Komar), where the goal was to find the
+> frames where a player hits the ball in ordinary match video.
+>
+> What I added (Mar – Jul 2025):
+> - splitting full matches into rallies and saving court keypoints / homographies per rally
+> - court masking and player tracking with Sports2D, plus a post-processing step that
+>   keeps player IDs consistent across frames (position + colour features)
+> - picking the two main players in each clip
+> - hit-frame detection from the change in wrist–ball distance
+> - converting pixel positions to court coordinates in metres (origin at the net centre)
+> - a manual-selection mode and scripts that run without the command line
+>
+> We tested on raw single-camera match recordings, which are noisier than the
+> multi-camera Hawk-Eye setup. Compared with the Hawk-Eye records, hit detection
+> reached 85.3% precision and 100% recall.
+>
+> The original models and code belong to the upstream authors; see their repository
+> for the licence.
+
 # Sports Video Analysis Pipeline
 
 This project provides a complete end-to-end pipeline for analyzing racket sports videos (e.g., badminton, tennis). It includes rally segmentation, masking, player and ball tracking, hit-point detection, and trajectory visualization. Each stage is handled by a dedicated `*_onestep.py` script.
